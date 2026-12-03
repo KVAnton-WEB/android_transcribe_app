@@ -21,6 +21,7 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.ImageViewCompat;
 
+import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 
@@ -353,9 +354,11 @@ public class MainActivity extends AppCompatActivity {
 
     /**
      * Transcribes the bundled test clip through the active model and shows the
-     * speed as a real-time factor. The clip is a fixed English recording so
-     * results are comparable across models and devices; the run uses the
-     * current model settings (language hint, translate).
+     * speed as a real-time factor. The clip is a fixed recording so results are
+     * comparable across models and devices; the run uses the current model
+     * settings (language hint, translate). English and Russian clips are
+     * bundled — a single-language model decodes the other language out of
+     * distribution and can loop, which measures repetition instead of speed.
      */
     private void runBenchmark() {
         benchRunning = true;
@@ -363,10 +366,15 @@ public class MainActivity extends AppCompatActivity {
         benchResultText.setVisibility(View.VISIBLE);
         benchResultText.setText(R.string.bench_running);
 
+        String clip = ((MaterialButtonToggleGroup) findViewById(R.id.group_bench_clip))
+                .getCheckedButtonId() == R.id.btn_bench_clip_ru
+                ? "bench_ru.wav"
+                : "bench.wav";
+
         new Thread(() -> {
             float[] samples;
             try {
-                samples = readWavAsset("bench.wav");
+                samples = readWavAsset(clip);
             } catch (IOException e) {
                 Log.e(TAG, "Failed to read benchmark clip", e);
                 runOnUiThread(() -> {

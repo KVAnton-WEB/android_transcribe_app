@@ -93,7 +93,9 @@
     <string name="ime_no_model_hint">Откройте приложение, чтобы добавить её</string>
 
     <string name="section_benchmark">Тест скорости</string>
-    <string name="desc_benchmark">Измеряет скорость распознавания активной модели на этом устройстве по встроенной тестовой записи на английском (11 с).</string>
+    <string name="desc_benchmark">Измеряет скорость распознавания активной модели на этом устройстве по встроенной тестовой записи (11 с).</string>
+    <string name="bench_clip_en">Английская запись</string>
+    <string name="bench_clip_ru">Русская запись</string>
     <string name="btn_benchmark">Запустить тест</string>
     <string name="bench_running">Идёт тест…</string>
     <string name="bench_result">%1$s с аудио за %2$s с: %3$s× реального времени</string>

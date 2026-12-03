@@ -704,6 +704,32 @@
                         android:layout_marginBottom="8dp"
                         android:visibility="gone"/>
 
+                    <com.google.android.material.button.MaterialButtonToggleGroup
+                        android:id="@+id/group_bench_clip"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:selectionRequired="true"
+                        app:singleSelection="true">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_bench_clip_en"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/bench_clip_en"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_bench_clip_ru"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:checked="true"
+                            android:text="@string/bench_clip_ru"/>
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_benchmark"
                         style="@style/Widget.Material3.Button.OutlinedButton"
